@@ -19,6 +19,29 @@ Zhi-Wei Sun, OEIS A228884, September 6, 2013. Sun posed the positivity assertion
 
 The row and column indices $i$ and $j$ run from $1$ through $n$. The difference $i-j$ is taken in $\mathbb{Z}$ and $\gcd(i-j,n)$ denotes the nonnegative greatest common divisor.
 
+## Source attribution
+
+Authors: Zhi-Wei Sun
+
+Location: OEIS A228884. Comments, positivity assertion in conjecture (i). The Name and Mathematica program define the matrix.
+
+Registration kind: `open-question`
+
+Zhi-Wei Sun posed the positivity assertion in the original OEIS entry. The TrureTuring dossier reports a separate published proof by Petrov. 孙智伟在原 OEIS 条目中提出正性断言。TrureTuring 题目档案记载 Petrov 曾另行发表证明。
+
+Previous manuscript commit: `4169c94f9841b64643daf610e9c3b775f696dbe9`
+
+## 中文题面
+
+对每个正整数 $n$，定义整数矩阵 $M_n$ 及其行列式
+
+$$
+M_n=\bigl(\gcd(i-j,n)\bigr)_{1\le i,j\le n},
+\qquad a(n)=\det M_n.
+$$
+
+那么，对每个正整数 $n$，都有 $a(n)>0$。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
