@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-001807-964E-SunGcdDeterminantPositivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, define the integer matrix $M_n$ and its determinant by\n\n$$\nM_n=\\bigl(\\gcd(i-j,n)\\bigr)_{1\\le i,j\\le n},\n\\qquad a(n)=\\det M_n.\n$$\n\nThen $a(n)>0$ for every positive integer $n$.",
+          "title": "Positivity of Sun’s greatest common divisor determinants in OEIS A228884",
+          "value": "The strict sign determines the orientation of the linear map given by this integer circulant matrix for every positive order."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，定义整数矩阵 $M_n$ 及其行列式\n\n$$\nM_n=\\bigl(\\gcd(i-j,n)\\bigr)_{1\\le i,j\\le n},\n\\qquad a(n)=\\det M_n.\n$$\n\n那么，对每个正整数 $n$，都有 $a(n)>0$。",
+          "title": "孙智伟在 OEIS A228884 中的最大公因数行列式正性",
+          "value": "这一严格正性确定了该整数循环矩阵在每个正整数阶数下所定义线性映射的定向。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "OEIS A228884. Comments, positivity assertion in conjecture (i). The Name and Mathematica program define the matrix.",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun posed the positivity assertion in the original OEIS entry. The TrureTuring dossier reports a separate published proof by Petrov. 孙智伟在原 OEIS 条目中提出正性断言。TrureTuring 题目档案记载 Petrov 曾另行发表证明。",
+        "revision": "4169c94f9841b64643daf610e9c3b775f696dbe9",
+        "sha256": "7dca79a699aeb087c2bc68e8147e6bc589ea0c3a2d80ec87b0c8c4e85e799afb"
+      },
+      "state": "preparing",
+      "target_digest": "dbf5935c4e07e5d2dc1f55a72a82bba403575d1e7d360ecc561de0300ccb7411"
+    }
+  }
 }
