@@ -11,7 +11,7 @@
   "schema": "mathesis.paper-targets.v1",
   "targets": {
     "proposition": {
-      "kind": "written-result",
+      "kind": "open-question",
       "reading": {
         "en": {
           "statement": "For each positive integer $n$, define the integer matrix $M_n$ and its determinant by\n\n$$\nM_n=\\bigl(\\gcd(i-j,n)\\bigr)_{1\\le i,j\\le n},\n\\qquad a(n)=\\det M_n.\n$$\n\nThen $a(n)>0$ for every positive integer $n$.",
@@ -31,8 +31,8 @@
         "locator": "OEIS A228884. Comments, positivity assertion in conjecture (i). The Name and Mathematica program define the matrix.",
         "path": "README.md",
         "prior_credit": "Zhi-Wei Sun posed the positivity assertion in the original OEIS entry. The TrureTuring dossier reports a separate published proof by Petrov. 孙智伟在原 OEIS 条目中提出正性断言。TrureTuring 题目档案记载 Petrov 曾另行发表证明。",
-        "revision": "4169c94f9841b64643daf610e9c3b775f696dbe9",
-        "sha256": "7dca79a699aeb087c2bc68e8147e6bc589ea0c3a2d80ec87b0c8c4e85e799afb"
+        "revision": "fe997ced3d311db90bd6c43589e263517dc77804",
+        "sha256": "f78ce2613a55060b7a51263bab6479e6dca8a403215a678a0082ea11aa42ec39"
       },
       "state": "preparing",
       "target_digest": "dbf5935c4e07e5d2dc1f55a72a82bba403575d1e7d360ecc561de0300ccb7411"
