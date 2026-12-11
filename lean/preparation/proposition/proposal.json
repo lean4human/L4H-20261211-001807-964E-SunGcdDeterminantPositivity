@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$",
+      "id": "positive-order",
+      "lean_fragment": "∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nM_n=\\bigl(\\gcd(i-j,n)\\bigr)_{1\\le i,j\\le n},\n\\qquad a(n)=\\det M_n.\n$$",
+      "id": "matrix-and-determinant",
+      "lean_fragment": "Matrix.det\n      (show Matrix (Fin n) (Fin n) ℤ from",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The row and column indices $i$ and $j$ run from $1$ through $n$.",
+      "id": "row-and-column-indices",
+      "lean_fragment": "show Matrix (Fin n) (Fin n) ℤ from\n        fun i j =>\n          (Int.gcd (((i.val : ℤ) + 1) - ((j.val : ℤ) + 1)) (n : ℤ) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The difference $i-j$ is taken in $\\mathbb{Z}$ and $\\gcd(i-j,n)$ denotes the nonnegative greatest common divisor.",
+      "id": "integer-subtraction-and-gcd",
+      "lean_fragment": "(Int.gcd (((i.val : ℤ) + 1) - ((j.val : ℤ) + 1)) (n : ℤ) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then $a(n)>0$ for every positive integer $n$.",
+      "id": "strict-positivity",
+      "lean_fragment": "0 < Matrix.det",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fe997ced3d311db90bd6c43589e263517dc77804",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target records Sun’s assertion for every positive order. Its square matrix uses the nonnegative greatest common divisor of the signed difference of the row and column labels and the matrix order.",
+      "credit": "Zhi-Wei Sun proposed the positivity assertion in the first conjecture of OEIS entry A228884 in 2013. The Trureturing dossier reports a separate published proof by Petrov.",
+      "motivation": "The determinant gives the orientation of the linear map defined by the matrix over the real numbers. Strict positivity ensures that this map preserves orientation and is invertible at every positive order.",
+      "statement": "For each positive integer $n$, define the integer matrix $M_n$ and its determinant by\n\n$$\nM_n=\\bigl(\\gcd(i-j,n)\\bigr)_{1\\le i,j\\le n},\n\\qquad a(n)=\\det M_n.\n$$\n\nThen $a(n)>0$ for every positive integer $n$.",
+      "title": "Positivity of Sun’s greatest common divisor determinants in OEIS A228884"
+    },
+    "zh": {
+      "contribution": "Lean 目标记录孙智伟对所有正整数阶的断言。方阵每一项取行标减列标所得的整数与矩阵阶数的非负最大公因数。",
+      "credit": "孙智伟于二零一三年在整数数列在线百科全书 A228884 条目的第一项猜想中提出正性断言。Trureturing 题目档案记载 Petrov 曾另行发表正性证明。",
+      "motivation": "该矩阵在实数上定义一个线性映射。行列式严格为正，说明该映射在每个正整数阶都保持定向且可逆。",
+      "statement": "对每个正整数 $n$，定义整数矩阵 $M_n$ 及其行列式\n\n$$\nM_n=\\bigl(\\gcd(i-j,n)\\bigr)_{1\\le i,j\\le n},\n\\qquad a(n)=\\det M_n.\n$$\n\n那么，对每个正整数 $n$，都有 $a(n)>0$。",
+      "title": "孙智伟在 OEIS A228884 中的最大公因数行列式正性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-001807-964E-SunGcdDeterminantPositivity",
+  "review_scope": {
+    "boundary_cases": "The source gives determinant one for matrix order one. The original positive-order table starts at one and the explicit source edit adds the zero term in 2024.",
+    "correspondence": {
+      "conclusion": "The determinant is strictly positive for every admissible order.",
+      "correspondence": "Lean encodes each source label by the underlying finite index plus one, performs the difference in the integers, casts the nonnegative gcd back into the integer entry type, and compares the integer determinant strictly with zero.",
+      "definitions": "The entry name and Mathematica program define a square integer matrix whose entries are greatest common divisors of signed index differences and the order. The sequence is its determinant.",
+      "hypotheses": "The order ranges over the positive integers, as in Sun’s original tabulation. Both row and column labels run independently from one through the order.",
+      "reviewer": "site-review-Y4S2P7AVRVxzgRHkQqc59K2ofxYqa1VLu0m3ZCmuBkE",
+      "scope": "The target is the explicit positivity conjunct of conjecture one. The other conjunct concerns totient-power divisibility. Conjecture two concerns prime divisors at composite orders.",
+      "source_statement": "Sun’s OEIS A228884 comments explicitly assert that the determinant sequence is always positive in the first conjecture."
+    },
+    "dependencies": "The mathematical correspondences use the entry name, its comments and Mathematica program, and the definitions of finite indices, integer gcd and determinant in Mathlib.",
+    "domains": "The order is a natural number constrained to be positive. Both matrix axes are finite, and the difference, matrix entries and determinant are integers.",
+    "nonvacuity": "Order one already meets the hypothesis. All positive prime and composite orders also give instances of the same target.",
+    "preparer": "site-publication-fe997ced3d311db90bd6c43589e263517dc77804",
+    "reviewer": "site-review-Y4S2P7AVRVxzgRHkQqc59K2ofxYqa1VLu0m3ZCmuBkE",
+    "source_sha256": "f78ce2613a55060b7a51263bab6479e6dca8a403215a678a0082ea11aa42ec39",
+    "target_digest": "dbf5935c4e07e5d2dc1f55a72a82bba403575d1e7d360ecc561de0300ccb7411"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "OEIS A228884. Comments, positivity assertion in conjecture (i). The Name and Mathematica program define the matrix.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun posed the positivity assertion in the original OEIS entry. The TrureTuring dossier reports a separate published proof by Petrov. 孙智伟在原 OEIS 条目中提出正性断言。TrureTuring 题目档案记载 Petrov 曾另行发表证明。",
+    "revision": "fe997ced3d311db90bd6c43589e263517dc77804",
+    "sha256": "f78ce2613a55060b7a51263bab6479e6dca8a403215a678a0082ea11aa42ec39"
+  },
+  "source_digest": "f78ce2613a55060b7a51263bab6479e6dca8a403215a678a0082ea11aa42ec39",
+  "sources": {
+    "README.md": {
+      "sha256": "f78ce2613a55060b7a51263bab6479e6dca8a403215a678a0082ea11aa42ec39"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    0 < Matrix.det\n      (show Matrix (Fin n) (Fin n) ℤ from\n        fun i j =>\n          (Int.gcd (((i.val : ℤ) + 1) - ((j.val : ℤ) + 1)) (n : ℤ) : ℤ))\n",
+    "state": "preparing",
+    "target_digest": "dbf5935c4e07e5d2dc1f55a72a82bba403575d1e7d360ecc561de0300ccb7411"
+  },
+  "target_id": "proposition"
+}
