@@ -24,6 +24,30 @@
           "value": "这一严格正性确定了该整数循环矩阵在每个正整数阶数下所定义线性映射的定向。"
         }
       },
+      "review": {
+        "boundary_cases": "The source gives determinant one for matrix order one. The original positive-order table starts at one and the explicit source edit adds the zero term in 2024.",
+        "correspondence": {
+          "conclusion": "The determinant is strictly positive for every admissible order.",
+          "correspondence": "Lean encodes each source label by the underlying finite index plus one, performs the difference in the integers, casts the nonnegative gcd back into the integer entry type, and compares the integer determinant strictly with zero.",
+          "definitions": "The entry name and Mathematica program define a square integer matrix whose entries are greatest common divisors of signed index differences and the order. The sequence is its determinant.",
+          "hypotheses": "The order ranges over the positive integers, as in Sun’s original tabulation. Both row and column labels run independently from one through the order.",
+          "reviewer": "site-review-Y4S2P7AVRVxzgRHkQqc59K2ofxYqa1VLu0m3ZCmuBkE",
+          "scope": "The target is the explicit positivity conjunct of conjecture one. The other conjunct concerns totient-power divisibility. Conjecture two concerns prime divisors at composite orders.",
+          "source_statement": "Sun’s OEIS A228884 comments explicitly assert that the determinant sequence is always positive in the first conjecture."
+        },
+        "dependencies": "The mathematical correspondences use the entry name, its comments and Mathematica program, and the definitions of finite indices, integer gcd and determinant in Mathlib.",
+        "domains": "The order is a natural number constrained to be positive. Both matrix axes are finite, and the difference, matrix entries and determinant are integers.",
+        "evidence": {
+          "audit_sha256": "81bf7c1c73a2162d29304b502aef56337b690d1ce7733221c05276e2cf0baaf0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8ab883c0c0081714fc20db826fcc13d9dafb391769a21069e50aa6341ffcfe3b"
+        },
+        "nonvacuity": "Order one already meets the hypothesis. All positive prime and composite orders also give instances of the same target.",
+        "preparer": "site-publication-fe997ced3d311db90bd6c43589e263517dc77804",
+        "reviewer": "site-review-Y4S2P7AVRVxzgRHkQqc59K2ofxYqa1VLu0m3ZCmuBkE",
+        "source_sha256": "f78ce2613a55060b7a51263bab6479e6dca8a403215a678a0082ea11aa42ec39",
+        "target_digest": "dbf5935c4e07e5d2dc1f55a72a82bba403575d1e7d360ecc561de0300ccb7411"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "fe997ced3d311db90bd6c43589e263517dc77804",
         "sha256": "f78ce2613a55060b7a51263bab6479e6dca8a403215a678a0082ea11aa42ec39"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dbf5935c4e07e5d2dc1f55a72a82bba403575d1e7d360ecc561de0300ccb7411"
     }
   }

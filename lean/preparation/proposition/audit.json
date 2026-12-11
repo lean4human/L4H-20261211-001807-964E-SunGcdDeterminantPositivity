@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source example has order one. The entry records the zero term as a later addition, and the Lean implication excludes order zero.",
+      "clause": "positive-order",
+      "conclusion": "For each admitted order the consequent is strict positivity of the integer determinant of the source matrix.",
+      "definitions": "The natural number index supplies the size of both sides of the square matrix and is cast to an integer in the gcd.",
+      "dependencies": "Natural numbers and their order come from Mathlib. The source program starts at one and the edition note dates the later addition of the zero term.",
+      "hypotheses": "The only assumption on the order is strict positivity. Prime orders and composite orders both satisfy this assumption.",
+      "nonvacuity": "Order one satisfies the hypothesis and gives a concrete instance. The quantifier also ranges over arbitrarily large natural orders.",
+      "quantifiers": "The universal quantifier over natural numbers followed by a positive-order implication ranges over exactly the original positive indices.",
+      "scope_and_credit": "Sun supplied the original all-positive-order assertion in the first OEIS conjecture. The composite-order restriction belongs to the second conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one there is one row and one column. For any order each diagonal entry is the gcd of zero and that order.",
+      "clause": "matrix-and-determinant",
+      "conclusion": "The Lean expression takes the determinant of the exact matrix defined by the entry name and Mathematica program.",
+      "definitions": "The matrix has integer entries given by the greatest common divisor of the signed index difference and the order. The sequence is its determinant.",
+      "dependencies": "Only the Mathlib integer matrix and determinant are needed for the definition. The source Mathematica program specifies the same construction.",
+      "hypotheses": "A single positive order sets the sizes of both index types and the second gcd argument. The determinant has no additional hypothesis.",
+      "nonvacuity": "A positive order gives at least one row and column, and the order-one example evaluates this construction explicitly.",
+      "quantifiers": "A square matrix is formed for each positive order. Its entries are specified for every ordered pair of row and column indices.",
+      "scope_and_credit": "Sun’s OEIS entry defines the matrix and determinant sequence used by the positivity, totient-power divisibility and composite prime-divisor assertions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first finite index maps to one and the last maps to the matrix order. At order one both labels are one.",
+      "clause": "row-and-column-indices",
+      "conclusion": "Each pair of finite indices selects exactly the entry determined by its corresponding source labels.",
+      "definitions": "Each finite index has an underlying value from zero through the predecessor of the order. Adding one gives the source label from one through the order.",
+      "dependencies": "The argument uses the values of Mathlib finite indices and integer addition. The source Mathematica table gives both inclusive index ranges.",
+      "hypotheses": "The assumed positive order makes both index ranges nonempty. Each endpoint is included by the indexing convention.",
+      "nonvacuity": "Every source row and column label is reached exactly once, and the order-one index type provides a concrete pair.",
+      "quantifiers": "Both the row and column indices range independently. Lean binds each to a finite type with exactly as many elements as the order.",
+      "scope_and_credit": "Sun’s Mathematica program gives the row and column bounds explicitly. The zero-based finite labels are the Lean encoding of those bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the diagonal the difference is zero. Above the diagonal the difference is negative, and the integer gcd handles it with the source convention.",
+      "clause": "integer-subtraction-and-gcd",
+      "conclusion": "The signed row label minus the column label is the first gcd argument, so the entry equals the nonnegative greatest common divisor specified by the source.",
+      "definitions": "The shifted indices are integers before subtraction. The integer gcd returns a nonnegative natural value which is cast to an integer matrix entry.",
+      "dependencies": "The definition uses Mathlib integer casts and integer greatest common divisor. Sun’s program supplies the same signed difference and gcd arguments.",
+      "hypotheses": "The second gcd argument is the order cast to the integers. The source definition allows every relative order of the row and column labels.",
+      "nonvacuity": "Both diagonal and off-diagonal cases occur at order two, and the diagonal entry is already present at order one.",
+      "quantifiers": "The integer gcd expression applies entrywise to each row and column pair at every admitted order.",
+      "scope_and_credit": "The signed difference and greatest common divisor are part of Sun’s OEIS matrix definition and serve all its stated conjectural clauses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source gives the positive value one at order one. Every positive prime and composite order is also covered.",
+      "clause": "strict-positivity",
+      "conclusion": "Sun’s assertion that the sequence value is always positive is the strict inequality expressed by zero being less than the integer determinant.",
+      "definitions": "The determinant is an integer because the matrix entries are integers. The source sequence value is that determinant.",
+      "dependencies": "The statement uses the standard strict order on integers and the Mathlib determinant. No proof declaration is needed to state this inequality.",
+      "hypotheses": "The hypothesis is positivity of the matrix order. There are no primality conditions and no assumptions about determinants at smaller orders.",
+      "nonvacuity": "The antecedent holds at order one, and the target genuinely requires the claimed sign at each eligible order.",
+      "quantifiers": "The determinant inequality must hold at every positive natural order under the single implication in the Lean statement.",
+      "scope_and_credit": "Sun posed the sign assertion in the first conjecture. The Trureturing dossier reports a separate published proof by Petrov and settles the prime-divisor bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8ab883c0c0081714fc20db826fcc13d9dafb391769a21069e50aa6341ffcfe3b",
+  "repository": "lean4human/L4H-20261211-001807-964E-SunGcdDeterminantPositivity",
+  "reviewer_operation": "site-review-Y4S2P7AVRVxzgRHkQqc59K2ofxYqa1VLu0m3ZCmuBkE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The selected assertion is the full positivity conjunct that Zhi-Wei Sun explicitly posed in conjecture one of OEIS A228884. The name and Mathematica program specify the square integer matrix, its entry rule, both inclusive index bounds and the determinant. The program starts its tabulation at one, and the 2024 edit identifies the zero term as a later addition. The frozen target covers every original positive order and expresses the strict sign of the integer determinant. The remaining conjunct concerns totient-power divisibility, and conjecture two concerns a prime-divisor bound at composite orders. Both have their own problem records. The fixed Trureturing declaration settles the latter assertion. Its dossier reports a separate positivity proof by Petrov.",
+  "source_digest": "f78ce2613a55060b7a51263bab6479e6dca8a403215a678a0082ea11aa42ec39",
+  "target_id": "proposition"
+}
